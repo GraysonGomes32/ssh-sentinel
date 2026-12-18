@@ -9,10 +9,11 @@ venv/
 .coverage
 htmlcov/
 
-# Never commit real server logs or generated blocklists
+# Never commit real server logs or generated reports/blocklists
+# (anchored to the repo root so package modules like ssh_sentinel/report.py are not caught)
 *.log
 !samples/auth.log
-block*.sh
-!samples/blocklist-ufw.sh
-report.*
-!samples/report.*
+/block*.sh
+/report.md
+/report.json
+/report.txt

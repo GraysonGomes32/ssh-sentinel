@@ -1,7 +1,7 @@
 # SSH Sentinel
 
 [![tests](https://github.com/GraysonGomes32/ssh-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/GraysonGomes32/ssh-sentinel/actions/workflows/ci.yml)
-![python](https://img.shields.io/badge/python-3.9%2B-blue)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
@@ -69,7 +69,7 @@ and [`samples/report.json`](samples/report.json) (JSON).
 - **Allowlisting** of trusted IPs and CIDR ranges
 - **Alerting exit code** (`--fail-on high`) for cron jobs and CI pipelines
 - **No dependencies**: Python standard library only, so it runs on any server
-  with Python 3.9+
+  with Python 3.10+
 
 ## Detection rules
 
@@ -171,7 +171,7 @@ The suite covers parser edge cases (IPv6, empty usernames, repeated-message
 expansion, time zones, New Year rollover, gzip), each detection rule's
 thresholds and windows, allowlisting, and end-to-end CLI runs that check every
 planted attack in the sample is found and no benign user is flagged. GitHub
-Actions runs it on Python 3.9, 3.11 and 3.13.
+Actions runs it on Python 3.10, 3.12 and 3.13.
 
 ## Hardening checklist
 

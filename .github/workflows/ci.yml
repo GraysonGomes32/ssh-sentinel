@@ -1,0 +1,32 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install ".[dev]"
+      - name: Run tests
+        run: pytest -v
+      - name: Smoke test the CLI on the sample log
+        run: |
+          ssh-sentinel samples/auth.log --year 2026 --no-color
+          # The sample contains a compromise, so --fail-on critical must exit 2
+          set +e
+          ssh-sentinel samples/auth.log --year 2026 --fail-on critical -o /dev/null
+          test $? -eq 2

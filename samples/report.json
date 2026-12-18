@@ -1,0 +1,267 @@
+{
+  "tool": "ssh-sentinel",
+  "summary": {
+    "files": [
+      "samples/auth.log"
+    ],
+    "lines_read": 340,
+    "sshd_lines": 285,
+    "auth_events": 150,
+    "failed_logins": 143,
+    "successful_logins": 7,
+    "failed_logins_for_nonexistent_users": 53,
+    "unique_source_ips": 31,
+    "first_event": "2026-12-03T01:57:05",
+    "last_event": "2026-12-03T21:31:59",
+    "top_source_ips": [
+      {
+        "ip": "203.0.113.45",
+        "failed_logins": 60
+      },
+      {
+        "ip": "203.0.113.77",
+        "failed_logins": 19
+      },
+      {
+        "ip": "198.51.100.23",
+        "failed_logins": 14
+      },
+      {
+        "ip": "198.51.100.137",
+        "failed_logins": 3
+      },
+      {
+        "ip": "198.51.100.246",
+        "failed_logins": 3
+      }
+    ],
+    "top_usernames": [
+      {
+        "user": "root",
+        "failed_logins": 67
+      },
+      {
+        "user": "admin",
+        "failed_logins": 25
+      },
+      {
+        "user": "deploy",
+        "failed_logins": 20
+      },
+      {
+        "user": "oracle",
+        "failed_logins": 9
+      },
+      {
+        "user": "ubuntu",
+        "failed_logins": 6
+      }
+    ]
+  },
+  "findings": [
+    {
+      "rule_id": "SSH-004",
+      "title": "Successful login after brute force",
+      "severity": "critical",
+      "subject": "203.0.113.77",
+      "description": "203.0.113.77 logged in as 'deploy' with a password after 19 failed attempts. Treat the account as compromised: lock it, rotate its credentials and review everything it did after 2026-12-03 21:08:13.",
+      "mitre_attack": {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "url": "https://attack.mitre.org/techniques/T1078/"
+      },
+      "first_seen": "2026-12-03T21:07:32",
+      "last_seen": "2026-12-03T21:08:13",
+      "count": 20,
+      "ips": [
+        "203.0.113.77"
+      ],
+      "users": [
+        "deploy"
+      ],
+      "evidence": [
+        "Dec  3 21:07:32 web01 sshd[19723]: Failed password for deploy from 203.0.113.77 port 36518 ssh2",
+        "Dec  3 21:08:11 web01 sshd[5991]: Failed password for deploy from 203.0.113.77 port 38269 ssh2",
+        "Dec  3 21:08:13 web01 sshd[5991]: Accepted password for deploy from 203.0.113.77 port 38269 ssh2"
+      ]
+    },
+    {
+      "rule_id": "SSH-001",
+      "title": "SSH brute force",
+      "severity": "high",
+      "subject": "203.0.113.45",
+      "description": "60 failed logins within 5 minutes (60 in total) against 1 account.",
+      "mitre_attack": {
+        "id": "T1110.001",
+        "name": "Brute Force: Password Guessing",
+        "url": "https://attack.mitre.org/techniques/T1110/001/"
+      },
+      "first_seen": "2026-12-03T02:14:05",
+      "last_seen": "2026-12-03T02:16:36",
+      "count": 60,
+      "ips": [
+        "203.0.113.45"
+      ],
+      "users": [
+        "root"
+      ],
+      "evidence": [
+        "Dec  3 02:14:05 web01 sshd[48874]: Failed password for root from 203.0.113.45 port 45995 ssh2",
+        "Dec  3 02:14:16 web01 sshd[48874]: message repeated 5 times: [ Failed password for root from 203.0.113.45 port 45995 ssh2]",
+        "Dec  3 02:14:16 web01 sshd[48874]: message repeated 5 times: [ Failed password for root from 203.0.113.45 port 45995 ssh2]"
+      ]
+    },
+    {
+      "rule_id": "SSH-002",
+      "title": "Password spraying / username enumeration",
+      "severity": "high",
+      "subject": "198.51.100.23",
+      "description": "Tried 14 different usernames, 11 of which do not exist on this host. Cycling through a username list is typical of password spraying and account discovery.",
+      "mitre_attack": {
+        "id": "T1110.003",
+        "name": "Brute Force: Password Spraying",
+        "url": "https://attack.mitre.org/techniques/T1110/003/"
+      },
+      "first_seen": "2026-12-03T05:41:12",
+      "last_seen": "2026-12-03T05:50:28",
+      "count": 14,
+      "ips": [
+        "198.51.100.23"
+      ],
+      "users": [
+        "admin",
+        "test",
+        "oracle",
+        "postgres",
+        "ubuntu",
+        "git",
+        "deploy",
+        "jenkins",
+        "guest",
+        "ftpuser",
+        "pi",
+        "support",
+        "alice",
+        "backup"
+      ],
+      "evidence": [
+        "Dec  3 05:41:12 web01 sshd[43154]: Failed password for invalid user admin from 198.51.100.23 port 51372 ssh2",
+        "Dec  3 05:41:57 web01 sshd[9569]: Failed password for invalid user test from 198.51.100.23 port 44171 ssh2",
+        "Dec  3 05:42:35 web01 sshd[26388]: Failed password for invalid user oracle from 198.51.100.23 port 55669 ssh2"
+      ]
+    },
+    {
+      "rule_id": "SSH-001",
+      "title": "SSH brute force",
+      "severity": "high",
+      "subject": "203.0.113.77",
+      "description": "19 failed logins within 5 minutes (19 in total) against 1 account.",
+      "mitre_attack": {
+        "id": "T1110.001",
+        "name": "Brute Force: Password Guessing",
+        "url": "https://attack.mitre.org/techniques/T1110/001/"
+      },
+      "first_seen": "2026-12-03T21:07:32",
+      "last_seen": "2026-12-03T21:08:11",
+      "count": 19,
+      "ips": [
+        "203.0.113.77"
+      ],
+      "users": [
+        "deploy"
+      ],
+      "evidence": [
+        "Dec  3 21:07:32 web01 sshd[19723]: Failed password for deploy from 203.0.113.77 port 36518 ssh2",
+        "Dec  3 21:07:41 web01 sshd[19723]: message repeated 5 times: [ Failed password for deploy from 203.0.113.77 port 36518 ssh2]",
+        "Dec  3 21:07:41 web01 sshd[19723]: message repeated 5 times: [ Failed password for deploy from 203.0.113.77 port 36518 ssh2]"
+      ]
+    },
+    {
+      "rule_id": "SSH-005",
+      "title": "Root account targeted",
+      "severity": "medium",
+      "subject": "root",
+      "description": "67 failed logins for root from 5 IPs. Set 'PermitRootLogin no' in sshd_config so these attempts can never succeed.",
+      "mitre_attack": {
+        "id": "T1078.003",
+        "name": "Valid Accounts: Local Accounts",
+        "url": "https://attack.mitre.org/techniques/T1078/003/"
+      },
+      "first_seen": "2026-12-03T02:14:05",
+      "last_seen": "2026-12-03T15:54:19",
+      "count": 67,
+      "ips": [
+        "203.0.113.45",
+        "198.51.100.200",
+        "192.0.2.204",
+        "192.0.2.130",
+        "192.0.2.133"
+      ],
+      "users": [
+        "root"
+      ],
+      "evidence": [
+        "Dec  3 02:14:05 web01 sshd[48874]: Failed password for root from 203.0.113.45 port 45995 ssh2",
+        "Dec  3 02:14:16 web01 sshd[48874]: message repeated 5 times: [ Failed password for root from 203.0.113.45 port 45995 ssh2]",
+        "Dec  3 02:14:16 web01 sshd[48874]: message repeated 5 times: [ Failed password for root from 203.0.113.45 port 45995 ssh2]"
+      ]
+    },
+    {
+      "rule_id": "SSH-006",
+      "title": "Root logged in with a password",
+      "severity": "medium",
+      "subject": "10.0.0.5",
+      "description": "root authenticated with a password from 10.0.0.5 (1 time). Use SSH keys and set 'PermitRootLogin prohibit-password' (or 'no') plus 'PasswordAuthentication no'.",
+      "mitre_attack": {
+        "id": "T1078.003",
+        "name": "Valid Accounts: Local Accounts",
+        "url": "https://attack.mitre.org/techniques/T1078/003/"
+      },
+      "first_seen": "2026-12-03T11:02:44",
+      "last_seen": "2026-12-03T11:02:44",
+      "count": 1,
+      "ips": [
+        "10.0.0.5"
+      ],
+      "users": [
+        "root"
+      ],
+      "evidence": [
+        "Dec  3 11:02:44 web01 sshd[56590]: Accepted password for root from 10.0.0.5 port 54050 ssh2"
+      ]
+    },
+    {
+      "rule_id": "SSH-003",
+      "title": "Distributed brute force",
+      "severity": "medium",
+      "subject": "admin",
+      "description": "8 different IPs failed to log in as 'admin' within 5 minutes (12 IPs tried this account overall). Spreading attempts across many addresses keeps each one under per-IP limits like fail2ban.",
+      "mitre_attack": {
+        "id": "T1110.001",
+        "name": "Brute Force: Password Guessing",
+        "url": "https://attack.mitre.org/techniques/T1110/001/"
+      },
+      "first_seen": "2026-12-03T19:22:06",
+      "last_seen": "2026-12-03T19:24:47",
+      "count": 12,
+      "ips": [
+        "192.0.2.16",
+        "192.0.2.10",
+        "192.0.2.17",
+        "192.0.2.11",
+        "192.0.2.14",
+        "192.0.2.13",
+        "192.0.2.12",
+        "192.0.2.15"
+      ],
+      "users": [
+        "admin"
+      ],
+      "evidence": [
+        "Dec  3 19:22:06 web01 sshd[45552]: Failed password for invalid user admin from 192.0.2.16 port 40194 ssh2",
+        "Dec  3 19:22:14 web01 sshd[1879]: Failed password for invalid user admin from 192.0.2.10 port 58301 ssh2",
+        "Dec  3 19:23:08 web01 sshd[36429]: Failed password for invalid user admin from 192.0.2.17 port 59976 ssh2"
+      ]
+    }
+  ]
+}
